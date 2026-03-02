@@ -1,0 +1,118 @@
+.aboutthecompany {
+    @include adaptiveValue("margin-top", 160, 120);
+
+    // .aboutthecompany__container
+
+    &__container {
+    }
+
+    // .aboutthecompany__block
+
+    &__block {
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        @media (max-width:toEm($tablet)){
+            flex-direction: column-reverse;
+        }
+    }
+
+    // .aboutthecompany__block--img
+
+    &__block--img {
+        position: relative;
+        @include adaptiveValue("margin-left", 222, 33);
+        min-width: 320px;
+        @media (max-width:toEm($tablet)){
+             min-width: 100%;
+             margin-left: 0;
+        }
+    }
+
+    // .aboutthecompany__block--img-certificate
+
+    &__block--img-certificate {
+        position: absolute;
+        bottom: -35px;
+        left: -70px;
+        @include adaptiveValue("width", 222, 124);
+        @media (max-width:toEm($tablet)){
+            left: -10px;
+        }
+    }
+
+    // .aboutthecompany__block--content
+
+    &__block--content {
+        max-width: 608px;
+    }
+
+    // .aboutthecompany__block--title
+
+    &__block--title {
+        font-family: var(--font-family);
+        font-weight: 700;
+        @include adaptiveValue("font-size", 35, 20);
+        line-height: 120%;
+        text-transform: uppercase;
+        color: #0c1f4b;
+        margin-bottom: 40px;
+    }
+
+    // .aboutthecompany__block--text
+
+    &__block--text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        @include adaptiveValue("font-size", 16, 14);
+        line-height: 119%;
+        color: #0c1f4b;
+        margin-bottom: 24px;
+    }
+    // .aboutthecompany__block--statistic
+
+    &__block--statistic {
+    }
+
+    &__block--statistic--content {
+        display: flex;
+        flex-direction: row;
+        gap: 35px;
+        @media (max-width:toEm($tablet)){
+            flex-wrap: wrap;
+        }
+    }
+    // .aboutthecompany__block--statistic-title
+
+    &__block--statistic-title {
+        font-family: var(--font-family);
+        font-weight: 700;
+        @include adaptiveValue("font-size", 35, 20);
+        line-height: 120%;
+        text-transform: uppercase;
+        text-align: center;
+        color: #0c1f4b;
+    }
+
+    // .aboutthecompany__block--statistic-text
+
+    &__block--statistic-text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        @include adaptiveValue("font-size", 16, 14);
+        line-height: 119%;
+        text-align: center;
+        color: #0c1f4b;
+    }
+}
+.title {
+    // .title_main
+
+    &_main {
+    }
+
+    // .title__block
+
+    &__block {
+    }
+}

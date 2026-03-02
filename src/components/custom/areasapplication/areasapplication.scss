@@ -1,0 +1,145 @@
+.areasapplication {
+	position: relative;
+	// .areasapplication__container
+	&__container {
+		padding-inline: 15px;
+	}
+
+	&__left-block {
+		margin-top: 356px;
+		margin-right: 69px;
+		@include adaptiveValue("margin-left", 160, 20);
+		max-width: 600px;
+		min-width: 335px;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+
+		@media (max-width: toEm($tablet)) {
+			max-width: 100%;
+			margin-top: 100px;
+			margin-left: 0;
+			margin-right: 0;
+			.title__block {
+				margin: 0 20px 30px 20px;
+			}
+			.areasapplication__progressbar {
+				align-self: center;
+			}
+		}
+
+		@media (max-width: toEm($mobile)) {
+			max-width: 100%;
+		}
+	}
+
+	&__progressbar {
+		max-width: 405px;
+		height: 5px;
+		margin-top: 307px !important;
+		margin-bottom: 234px;
+
+		@media (max-width: toEm($tablet)) {
+			max-width: 335px;
+			margin-top: 30px !important;
+			margin-bottom: 100px;
+			margin-right: 20px;
+			margin-left: 20px;
+		}
+	}
+
+	// .areasapplication__content
+	&__content {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+
+		@media (max-width: toEm($tablet)) {
+			flex-direction: column;
+			justify-content: flex-start;
+			min-height: auto;
+		}
+	}
+
+	// .areasapplication__slider-container
+	&__slider-container {
+		flex: 0 0 auto;
+		max-width: 1100px;
+		height: 900px;
+
+		@media (max-width: toEm($tablet)) {
+			height: 682px;
+		}
+
+		@media (max-width: toEm($mobile)) {
+			max-width: 100%;
+		}
+	}
+
+	// .areasapplication__ul
+	&__ul {
+		display: flex !important;
+		align-items: stretch;
+	}
+
+	// .areasapplication__card
+	&__card {
+		display: flex;
+		flex-direction: column;
+		max-width: 450px;
+		height: 900px;
+	}
+
+	// .areasapplication__card-image
+	&__card-image {
+		position: relative;
+		display: flex;
+		justify-content: start;
+		align-items: center;
+		width: 100%;
+		height: 100%;
+		padding: 0 36px;
+		@include adaptiveValue("min-height", 450, 320);
+		background-size: 140%;
+		background-position: center;
+		background-repeat: no-repeat;
+		overflow: hidden;
+		cursor: pointer;
+		transition: background-size 0.3s ease;
+
+		@media (min-width: toEm($tablet)) {
+			&:hover {
+				background-size: 150%;
+			}
+		}
+	}
+
+
+	// .areasapplication__card-title
+	&__card-title {
+		font-family: var(--font-family);
+		font-weight: 600;
+		@include adaptiveValue("font-size", 24, 18);
+		line-height: 120%;
+		text-transform: uppercase;
+		margin: 0;
+		word-wrap: break-word;
+		hyphens: auto;
+		color: #FDFDFD;
+		opacity: 0.7;
+	}
+
+	// Progress bar specific styling
+	.default-pagination {
+		margin-top: 30px;
+		position: relative;
+
+		@media (max-width: toEm($mobile)) {
+			margin-top: 20px;
+		}
+	}
+
+	.default-pagination .swiper-pagination-progressbar-fill {
+		background: #00529e;
+	}
+}

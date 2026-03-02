@@ -1,0 +1,86 @@
+.ouradvantages {
+    @include adaptiveValue("margin-top", 160, 120);
+    background-image: url("@img/Frame3.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    // .ouradvantages__container
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 64px;
+        padding-top: 100px;
+    }
+
+    // .ouradvantages__title
+
+    &__title {
+        font-family: var(--font-family);
+        font-weight: 700;
+        @include adaptiveValue("font-size", 40, 24);
+        line-height: 120%;
+        text-transform: uppercase;
+        text-align: center;
+        color: #f0f8ff;
+    }
+
+    // .ouradvantages__content
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 0;
+    }
+
+    // .ouradvantages__block
+
+    &__block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 385px;
+        padding: 80px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(253, 253, 253, 0.2);
+        @media (max-width: toEm($tablet)) {
+            max-width: 100%;
+        }
+    }
+
+    // .ouradvantages__block--img
+
+    &__block--img {
+        margin-bottom: 40px;
+    }
+
+    // .ouradvantages__block--title
+
+    &__block--title {
+        font-family: var(--font-family);
+        font-weight: 500;
+        @include adaptiveValue("font-size", 20, 18);
+        line-height: 120%;
+        text-transform: uppercase;
+        text-align: center;
+        color: #f0f8ff;
+        margin-bottom: 12px;
+    }
+
+    // .ouradvantages__block--text
+
+    &__block--text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        @include adaptiveValue("font-size", 14, 12);
+        line-height: 129%;
+        text-align: center;
+        color: #f0f8ff;
+    }
+}

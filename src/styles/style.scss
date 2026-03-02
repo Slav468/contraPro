@@ -1,0 +1,189 @@
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Підключення CSS-змінних
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+@use 'includes/variables.css';
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Підключення загальних віддалених шрифтів (Google Fonts)
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Стилі тега BODY
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+body {
+	min-width: #{$minWidth}px;
+	color: $mainColor;
+	font-family: $fontFamily;
+	font-size: #{$fontSize}px;
+	background: #f0f8ff;
+
+	// Скролл заблоковано
+	[data-fls-scrolllock] & {
+		overflow: hidden;
+		touch-action: none;
+		overscroll-behavior: none;
+	}
+	// Сайт завантажений
+	[data-fls-loaded] & {
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Оболонка WRAPPER
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+.wrapper {
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: clip;
+
+	// Притискаємо footer
+	> main {
+		flex: 1 1 auto;
+	}
+	// Фікс для слайдерів
+	> * {
+		min-width: 0;
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Обмежуючий контейнер
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// Стилі будуть застосовуватись до
+// всіх класів, що містять *__container
+// Наприклад header__container, main__container і т.п.
+// Сніппет (HTML): cnt
+
+@if ($responsiveType==1) {
+	// Чуйна
+	[class*='__container'] {
+		@if ($maxWidthContainer>0) {
+			max-width: #{$containerWidth}px;
+			margin: 0 auto;
+		}
+		@if ($containerPadding>0) {
+			@if ($maxWidthContainer>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			} @else {
+				@include adaptiveValue(
+					'padding-left',
+					math.div($containerPadding, 2),
+					15
+				);
+				@include adaptiveValue(
+					'padding-right',
+					math.div($containerPadding, 2),
+					15
+				);
+			}
+		}
+	}
+} @else {
+	// Брейк-поїнтами
+	[class*='__container'] {
+		margin: 0 auto;
+		@if ($maxWidthContainer>0) {
+			max-width: #{$maxWidthContainer}px;
+		} @else {
+			@if ($containerPadding>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			}
+		}
+		@media (max-width: toEm($pc)) {
+			max-width: 970px;
+		}
+		@media (max-width: toEm($tablet)) {
+			max-width: 750px;
+		}
+		@media (max-width: toEm($mobile)) {
+			max-width: none;
+			@if ($containerPadding>0 and $maxWidthContainer>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Загальні стилі для усього сайту
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+.title {
+	// .title_main
+
+	&_main {
+		font-family: var(--font-family);
+		font-weight: 700;
+		@include adaptiveValue('font-size', 40, 24);
+		line-height: 120%;
+		text-transform: uppercase;
+		color: #0c1f4b;
+	}
+
+	// .title_second
+
+	&_second {
+		font-family: var(--font-family);
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 119%;
+		color: #0c1f4b;
+	}
+
+	// .title__block
+
+	&__block {
+		display: inline-flex;
+		flex-direction: column;
+		@include adaptiveValue('margin-bottom', 40, 30);
+	}
+}
+
+.button-main,
+.button-second {
+	border-radius: 16px;
+	padding: 16px 24px;
+	width: fit-content;
+	height: 56px;
+	background: #00529e;
+	font-family: var(--font-family);
+	font-weight: 400;
+	line-height: 122%;
+	text-transform: uppercase;
+	color: #f0f8ff;
+	position: relative;
+	white-space: nowrap;
+	transition: 0.2s all ease-in-out;
+	@include adaptiveValue('font-size', 18, 16);
+
+	&::after {
+		content: ' ';
+		display: inline-block;
+		width: 24px;
+		height: 24px;
+		background-image: url('@img/arrow.svg');
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+		margin-left: 12px; // отступ от текста
+		vertical-align: sub;
+	}
+
+	&:hover {
+		transform: scale(0.99);
+	}
+}
+
+.button-second {
+	background: #fdfdfd;
+	color: #00529e;
+	&::after {
+		background-image: url('@img/arrow-blue.svg');
+	}
+}

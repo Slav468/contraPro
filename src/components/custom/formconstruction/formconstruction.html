@@ -1,0 +1,40 @@
+<section data-fls-formconstruction class="formconstruction">
+	<div class="formconstruction__container">
+		<div class="formconstruction__block--title">
+			<p class="formconstruction__title">
+				ОТПРАВИТЬ
+				ЗАЯВКУ НА СТРОИТЕЛЬСТВО
+			</p>
+		</div>
+		<form class="contact-form" data-fls-form="dev"
+			data-fls-form-popup="complite" method="POST" action="#">
+			<div class="form-group">
+				<label for="name">Введите имя</label>
+				<input data-fls-input class='input' required type="text"
+					id="name" placeholder="Ваше имя">
+			</div>
+
+			<div class="form-group">
+				<label for="phone">Введите номер телефона</label>
+				<div class="phone-input">
+					<input required type="text" class='input' id="phone"
+						data-fls-input-mask='+7(999) 99-99-99'
+						placeholder="+7(___) __-__-__">
+				</div>
+			</div>
+
+			<div class="form-group checkbox-group">
+				<input required type="checkbox" id="agree">
+				<label for="agree">
+					Я согласен с обработкой моих персональных данных, согласно
+					правилам политики конфиденциальности
+					данной платформы
+				</label>
+			</div>
+
+			<button type="submit" class="button-second">
+				ОТПРАВИТЬ
+			</button>
+		</form>
+	</div>
+</section>
