@@ -16,8 +16,9 @@
 				</svg></button>
 			<div data-fls-popup-content class="popup__text">
 
-				<form class="popup-form" data-fls-form="dev"
-					data-fls-form-popup="complite" method="POST" action="#">
+				<form class="popup-form" data-fls-form="ajax"
+					data-fls-form-popup="complite" method="POST"
+					action=" https://sl-client.msl-it.com/verstka/sendform.php">
 					<div class="form-group">
 						<label for="name">Введите имя</label>
 						<input data-fls-input required type="text" class='input'
@@ -37,8 +38,7 @@
 						<label for="phone">Опишите вопрос</label>
 						<div data-fls-input class="phone-input">
 							<textarea data-fls-input-autoheight required
-								class='input' type="text-area" id="text"
-								placeholder="Ваш вопрос">
+								class='input' id="text" placeholder="Ваш вопрос">
 						</div>
 					</div>
 
@@ -55,6 +55,7 @@
 						ОТПРАВИТЬ
 					</button>
 				</form>
+
 			</div>
 		</div>
 	</div>

@@ -3,43 +3,71 @@ export function FLS(text, vars = '') {
 	if (flsLogging) {
 		if (flsLang[text]) {
 			if (Array.isArray(vars)) {
-				let i = 0
-				text = flsLang[text].replace(/@@/g, () => vars[i++])
+				let i = 0;
+				text = flsLang[text].replace(/@@/g, () => vars[i++]);
 			} else {
-				text = text.replace(text, flsLang[text].replace('@@', vars))
+				text = text.replace(text, flsLang[text].replace('@@', vars));
 			}
 		}
 		setTimeout(() => {
 			if (text.startsWith('(!)')) {
-				console.warn(text.replace('(!)', ''))
+				console.warn(text.replace('(!)', ''));
 			} else if (text.startsWith('(!!)')) {
-				console.error(text.replace('(!!)', ''))
+				console.error(text.replace('(!!)', ''));
 			} else {
-				console.log(text)
+				console.log(text);
 			}
 		}, 0);
 	}
 }
 /* Перевірка мобільного браузера */
-export const isMobile = { Android: function () { return navigator.userAgent.match(/Android/i); }, BlackBerry: function () { return navigator.userAgent.match(/BlackBerry/i); }, iOS: function () { return navigator.userAgent.match(/iPhone|iPad|iPod/i); }, Opera: function () { return navigator.userAgent.match(/Opera Mini/i); }, Windows: function () { return navigator.userAgent.match(/IEMobile/i); }, any: function () { return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() || isMobile.Windows()); } };
+export const isMobile = {
+	Android: function () {
+		return navigator.userAgent.match(/Android/i);
+	},
+	BlackBerry: function () {
+		return navigator.userAgent.match(/BlackBerry/i);
+	},
+	iOS: function () {
+		return navigator.userAgent.match(/iPhone|iPad|iPod/i);
+	},
+	Opera: function () {
+		return navigator.userAgent.match(/Opera Mini/i);
+	},
+	Windows: function () {
+		return navigator.userAgent.match(/IEMobile/i);
+	},
+	any: function () {
+		return (
+			isMobile.Android() ||
+			isMobile.BlackBerry() ||
+			isMobile.iOS() ||
+			isMobile.Opera() ||
+			isMobile.Windows()
+		);
+	},
+};
 /* Додавання класу touch для HTML, якщо браузер мобільний */
 export function addTouchAttr() {
 	// Додавання data-fls-touch для HTML, якщо браузер мобільний
-	if (isMobile.any()) document.documentElement.setAttribute('data-fls-touch', '')
+	if (isMobile.any())
+		document.documentElement.setAttribute('data-fls-touch', '');
 }
 // Додавання loaded для HTML після повного завантаження сторінки
 export function addLoadedAttr() {
 	if (!document.documentElement.hasAttribute('data-fls-preloader-loading')) {
-		window.addEventListener("load", function () {
+		window.addEventListener('load', function () {
 			setTimeout(function () {
-				document.documentElement.setAttribute('data-fls-loaded', '')
+				document.documentElement.setAttribute('data-fls-loaded', '');
 			}, 0);
 		});
 	}
 }
 // Отримання хешу на адресі сайту
 export function getHash() {
-	if (location.hash) { return location.hash.replace('#', ''); }
+	if (location.hash) {
+		return location.hash.replace('#', '');
+	}
 }
 // Вказівка хеша на адресу сайту
 export function setHash(hash) {
@@ -71,15 +99,17 @@ export let slideUp = (target, duration = 500, showmore = 0) => {
 			target.style.removeProperty('transition-duration');
 			target.style.removeProperty('transition-property');
 			target.classList.remove('--slide');
-			// Створюємо подію 
-			document.dispatchEvent(new CustomEvent("slideUpDone", {
-				detail: {
-					target: target
-				}
-			}));
+			// Створюємо подію
+			document.dispatchEvent(
+				new CustomEvent('slideUpDone', {
+					detail: {
+						target: target,
+					},
+				}),
+			);
 		}, duration);
 	}
-}
+};
 export let slideDown = (target, duration = 500, showmore = 0) => {
 	if (!target.classList.contains('--slide')) {
 		target.classList.add('--slide');
@@ -93,7 +123,7 @@ export let slideDown = (target, duration = 500, showmore = 0) => {
 		target.style.marginTop = 0;
 		target.style.marginBottom = 0;
 		target.offsetHeight;
-		target.style.transitionProperty = "height, margin, padding";
+		target.style.transitionProperty = 'height, margin, padding';
 		target.style.transitionDuration = duration + 'ms';
 		target.style.height = height + 'px';
 		target.style.removeProperty('padding-top');
@@ -107,70 +137,73 @@ export let slideDown = (target, duration = 500, showmore = 0) => {
 			target.style.removeProperty('transition-property');
 			target.classList.remove('--slide');
 			// Створюємо подію
-			document.dispatchEvent(new CustomEvent("slideDownDone", {
-				detail: {
-					target: target
-				}
-			}));
+			document.dispatchEvent(
+				new CustomEvent('slideDownDone', {
+					detail: {
+						target: target,
+					},
+				}),
+			);
 		}, duration);
 	}
-}
+};
 export let slideToggle = (target, duration = 500) => {
 	if (target.hidden) {
 		return slideDown(target, duration);
 	} else {
 		return slideUp(target, duration);
 	}
-}
+};
 // Допоміжні модулі блокування прокручування та стрибка
-export let bodyLockStatus = true
+export let bodyLockStatus = true;
 export let bodyLockToggle = (delay = 500) => {
-	if (document.documentElement.hasAttribute("data-fls-scrolllock")) {
-		bodyUnlock(delay)
+	if (document.documentElement.hasAttribute('data-fls-scrolllock')) {
+		bodyUnlock(delay);
 	} else {
-		bodyLock(delay)
+		bodyLock(delay);
 	}
-}
+};
 export let bodyUnlock = (delay = 500) => {
 	if (bodyLockStatus) {
-		const lockPaddingElements = document.querySelectorAll("[data-fls-lp]");
+		const lockPaddingElements = document.querySelectorAll('[data-fls-lp]');
 		setTimeout(() => {
-			lockPaddingElements.forEach(lockPaddingElement => {
-				lockPaddingElement.style.paddingRight = ''
+			lockPaddingElements.forEach((lockPaddingElement) => {
+				lockPaddingElement.style.paddingRight = '';
 			});
-			document.body.style.paddingRight = ''
-			document.documentElement.removeAttribute("data-fls-scrolllock")
-		}, delay)
-		bodyLockStatus = false
+			document.body.style.paddingRight = '';
+			document.documentElement.removeAttribute('data-fls-scrolllock');
+		}, delay);
+		bodyLockStatus = false;
 		setTimeout(function () {
-			bodyLockStatus = true
-		}, delay)
+			bodyLockStatus = true;
+		}, delay);
 	}
-}
+};
 export let bodyLock = (delay = 500) => {
 	if (bodyLockStatus) {
-		const lockPaddingElements = document.querySelectorAll("[data-fls-lp]")
-		const lockPaddingValue = window.innerWidth - document.body.offsetWidth + 'px'
-		lockPaddingElements.forEach(lockPaddingElement => {
-			lockPaddingElement.style.paddingRight = lockPaddingValue
+		const lockPaddingElements = document.querySelectorAll('[data-fls-lp]');
+		const lockPaddingValue =
+			window.innerWidth - document.body.offsetWidth + 'px';
+		lockPaddingElements.forEach((lockPaddingElement) => {
+			lockPaddingElement.style.paddingRight = lockPaddingValue;
 		});
 
-		document.body.style.paddingRight = lockPaddingValue
-		document.documentElement.setAttribute("data-fls-scrolllock", '')
+		document.body.style.paddingRight = lockPaddingValue;
+		document.documentElement.setAttribute('data-fls-scrolllock', '');
 
-		bodyLockStatus = false
+		bodyLockStatus = false;
 		setTimeout(function () {
-			bodyLockStatus = true
-		}, delay)
+			bodyLockStatus = true;
+		}, delay);
 	}
-}
+};
 // Отримати ім'я по значенню в об'єкті
 export function getKeyByValue(object, value) {
-	return Object.keys(object).find(key => object[key] === value);
+	return Object.keys(object).find((key) => object[key] === value);
 }
 // Отримати цифри з рядка
 export function getDigFromString(item) {
-	return parseInt(item.replace(/[^\d]/g, ''))
+	return parseInt(item.replace(/[^\d]/g, ''));
 }
 // Форматування цифр типу 100 000 000
 export function getDigFormat(item, sepp = ' ') {
@@ -184,22 +217,22 @@ export function removeClasses(array, className) {
 }
 // Унікалізація масиву
 export function uniqArray(array) {
-	return array.filter((item, index, self) => self.indexOf(item) === index)
+	return array.filter((item, index, self) => self.indexOf(item) === index);
 }
 // Функція отримання індексу всередині батьківського елемента
 export function indexInParent(parent, element) {
 	const array = Array.prototype.slice.call(parent.children);
 	return Array.prototype.indexOf.call(array, element);
-};
+}
 // Функція перевіряє чи об'єкт видимий
 export function isHidden(el) {
-	return (el.offsetParent === null)
+	return el.offsetParent === null;
 }
 // Обробка медіа запитів з атрибутів
 export function dataMediaQueries(array, dataSetValue) {
 	const media = Array.from(array)
-		.filter(item => item.dataset[dataSetValue])
-		.map(item => {
+		.filter((item) => item.dataset[dataSetValue])
+		.map((item) => {
 			const [value, type = 'max'] = item.dataset[dataSetValue].split(',');
 			return { value, type, item };
 		});
@@ -207,21 +240,30 @@ export function dataMediaQueries(array, dataSetValue) {
 	if (media.length === 0) return [];
 
 	// Отримуємо унікальні брейкпоінти
-	const breakpointsArray = media.map(({ value, type }) => `(${type}-width: ${value}px),${value},${type}`);
+	const breakpointsArray = media.map(
+		({ value, type }) => `(${type}-width: ${value}px),${value},${type}`,
+	);
 	const uniqueQueries = [...new Set(breakpointsArray)];
 
-	return uniqueQueries.map(query => {
+	return uniqueQueries.map((query) => {
 		const [mediaQuery, mediaBreakpoint, mediaType] = query.split(',');
 		const matchMedia = window.matchMedia(mediaQuery);
 
 		// Фільтруємо об'єкти з потрібними умовами
-		const itemsArray = media.filter(item => item.value === mediaBreakpoint && item.type === mediaType);
+		const itemsArray = media.filter(
+			(item) => item.value === mediaBreakpoint && item.type === mediaType,
+		);
 
-		return { itemsArray, matchMedia }
+		return { itemsArray, matchMedia };
 	});
 }
 // Модуль плавної проктутки до блоку
-export const gotoBlock = (targetBlock, noHeader = false, speed = 500, offsetTop = 0) => {
+export const gotoBlock = (
+	targetBlock,
+	noHeader = false,
+	speed = 500,
+	offsetTop = 0,
+) => {
 	const targetBlockElement = document.querySelector(targetBlock);
 	if (targetBlockElement) {
 		let headerItem = '';
@@ -242,23 +284,28 @@ export const gotoBlock = (targetBlock, noHeader = false, speed = 500, offsetTop 
 			}
 		}
 		// Закриваємо меню, якщо воно відкрите
-		if (document.documentElement.hasAttribute("data-fls-menu-open")) {
-			bodyUnlock()
-			document.documentElement.removeAttribute("data-fls-menu-open")
+		if (document.documentElement.hasAttribute('data-fls-menu-open')) {
+			bodyUnlock();
+			document.documentElement.removeAttribute('data-fls-menu-open');
 		}
 		// Прокручування стандартними засобами
-		let targetBlockElementPosition = targetBlockElement.getBoundingClientRect().top + scrollY;
-		targetBlockElementPosition = headerItemHeight ? targetBlockElementPosition - headerItemHeight : targetBlockElementPosition;
-		targetBlockElementPosition = offsetTop ? targetBlockElementPosition - offsetTop : targetBlockElementPosition;
+		let targetBlockElementPosition =
+			targetBlockElement.getBoundingClientRect().top + scrollY;
+		targetBlockElementPosition = headerItemHeight
+			? targetBlockElementPosition - headerItemHeight
+			: targetBlockElementPosition;
+		targetBlockElementPosition = offsetTop
+			? targetBlockElementPosition - offsetTop
+			: targetBlockElementPosition;
 		window.scrollTo({
 			top: targetBlockElementPosition,
-			behavior: "smooth"
+			behavior: 'smooth',
 		});
 		FLS(`_FLS_SCROLLTO_GOTO`, targetBlock);
 	} else {
 		FLS(`_FLS_SCROLLTO_WARN`, targetBlock);
 	}
-}
+};
 export function formatDate(date, sepp) {
 	const d = new Date(date);
 	const day = String(d.getDate()).padStart(2, '0');
