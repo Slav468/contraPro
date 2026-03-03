@@ -2,8 +2,8 @@
 import { gotoBlock, FLS } from '@js/common/functions.js';
 // Підключення функціоналу модуля форм
 import { formValidate } from '../_functions.js';
-// Підключення функціоналу reCAPTCHA
-import { getRecaptchaToken } from '@js/common/captcha.js';
+// Підключення функціоналу Яндекс Капчі
+import { getCaptchaToken, resetCaptcha } from '@js/common/captcha.js';
 
 import './form.scss';
 
@@ -27,6 +27,7 @@ function formInit() {
 				form.addEventListener('reset', function (e) {
 					const form = e.target;
 					formValidate.formClean(form);
+					resetCaptcha();
 				});
 			}
 		}
@@ -47,16 +48,18 @@ function formInit() {
 					// check captcha
 					if (form.hasAttribute('data-fls-recaptcha')) {
 						console.log('captcha');
-						grecaptcha.ready(async () => {
-							const token = await getRecaptchaToken();
+						try {
+							const token = await getCaptchaToken();
 							formData.append('captchaToken', token);
 							console.log('Captcha token added:', token);
-
-							sendForm(form, formAction, formMethod, formData);
-						});
-					} else {
-						sendForm(form, formAction, formMethod, formData);
+						} catch (error) {
+							console.error('Captcha error:', error);
+							form.classList.remove('--sending');
+							return;
+						}
 					}
+
+					sendForm(form, formAction, formMethod, formData);
 				} else if (form.dataset.flsForm === 'dev') {
 					// Якщо режим розробки
 					e.preventDefault();

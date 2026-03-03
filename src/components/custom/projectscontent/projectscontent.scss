@@ -40,6 +40,12 @@
 		@media (max-width: toEm($tablet)) {
 			display: none;
 		}
+
+		img {
+			transition: opacity 0.2s ease;
+			width: 100%;
+			height: auto;
+		}
 	}
 
 	&__thumbnails {
@@ -60,6 +66,10 @@
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
+		}
+
+		&:hover {
+			opacity: 0.8;
 		}
 	}
 
