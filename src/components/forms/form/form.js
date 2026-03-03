@@ -2,6 +2,8 @@
 import { gotoBlock, FLS } from '@js/common/functions.js';
 // Підключення функціоналу модуля форм
 import { formValidate } from '../_functions.js';
+// Підключення функціоналу reCAPTCHA
+import { getRecaptchaToken } from '@js/common/captcha.js';
 
 import './form.scss';
 
@@ -15,6 +17,7 @@ function formInit() {
 				!form.hasAttribute('data-fls-form-novalidate')
 					? form.setAttribute('novalidate', true)
 					: null;
+
 				// Подія відправки
 				form.addEventListener('submit', function (e) {
 					const form = e.target;
@@ -40,31 +43,19 @@ function formInit() {
 						? form.getAttribute('method').trim()
 						: 'GET';
 					const formData = new FormData(form);
-					form.classList.add('--sending');
-					const response = await fetch(formAction, {
-						method: formMethod,
-						body: formData,
-					});
-					if (response.ok) {
-						let responseResult = {};
-						const contentType = response.headers.get('content-type');
-						if (contentType && contentType.includes('application/json')) {
-							try {
-								responseResult = await response.json();
-							} catch (e) {
-								FLS('_FLS_FORM_AJAX_ERR: Invalid JSON response');
-								responseResult = { raw: await response.text() };
-							}
-						} else {
-							responseResult = { raw: await response.text() };
-						}
 
-						console.log(responseResult);
-						form.classList.remove('--sending');
-						formSent(form, responseResult);
+					// check captcha
+					if (form.hasAttribute('data-fls-recaptcha')) {
+						console.log('captcha');
+						grecaptcha.ready(async () => {
+							const token = await getRecaptchaToken();
+							formData.append('captchaToken', token);
+							console.log('Captcha token added:', token);
+
+							sendForm(form, formAction, formMethod, formData);
+						});
 					} else {
-						FLS('_FLS_FORM_AJAX_ERR');
-						form.classList.remove('--sending');
+						sendForm(form, formAction, formMethod, formData);
 					}
 				} else if (form.dataset.flsForm === 'dev') {
 					// Якщо режим розробки
@@ -82,6 +73,35 @@ function formInit() {
 						: '.--form-error';
 					gotoBlock(formGoToErrorClass);
 				}
+			}
+		}
+
+		async function sendForm(form, formAction, formMethod, formData) {
+			form.classList.add('--sending');
+			const response = await fetch(formAction, {
+				method: formMethod,
+				body: formData,
+			});
+			if (response.ok) {
+				let responseResult = {};
+				const contentType = response.headers.get('content-type');
+				if (contentType && contentType.includes('application/json')) {
+					try {
+						responseResult = await response.json();
+					} catch (e) {
+						FLS('_FLS_FORM_AJAX_ERR: Invalid JSON response');
+						responseResult = { raw: await response.text() };
+					}
+				} else {
+					responseResult = { raw: await response.text() };
+				}
+
+				console.log(responseResult);
+				form.classList.remove('--sending');
+				formSent(form, responseResult);
+			} else {
+				FLS('_FLS_FORM_AJAX_ERR');
+				form.classList.remove('--sending');
 			}
 		}
 		// Дії після надсилання форми
@@ -142,9 +162,10 @@ function formInit() {
 			}
 		});
 	}
+
 	formSubmit();
 	formFieldsInit();
 }
 document.querySelector('[data-fls-form]')
-	? window.addEventListener('load', formInit)
+	? window.addEventListener('DOMContentLoaded', formInit)
 	: null;

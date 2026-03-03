@@ -1,14 +1,18 @@
- <head>
+<head>
 	<if condition="'[[preloader.enable]]' === 'true'">
-		<include src="@components/effects/preloader/preloader.html" locals='{"once":"[[preloader.once]]"}'></include>
+		<include src="@components/effects/preloader/preloader.html"
+			locals='{"once":"[[preloader.once]]"}'></include>
 	</if>
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
 	<include src="@components/layout/head/fonts-preload.html"></include>
 	<link rel="stylesheet" href="@styles/fonts/fonts.css">
 	<link rel="stylesheet" href="@styles/fonts/iconfont.css">
 	<link rel="stylesheet" href="@styles/style.scss">
 	<link rel="shortcut icon" href="@img/favicon.ico">
+	<script async
+		src="https://www.google.com/recaptcha/api.js?render=6LeDT30sAAAAAHuTz8WkqQby3sAUeSBHz8qSomMu"></script>
 	<if condition="'[[keywords]]' !== ''">
 		<meta name="keywords" content="[[keywords]]">
 	</if>
