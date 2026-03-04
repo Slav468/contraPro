@@ -4,10 +4,10 @@
 	<nav class="menu__body">
 		<ul class="menu__list">
 			<each loop='item in [
-					{"href": "/","ancor": "ГЛАВНАЯ"},
-					{"href": "/about","ancor": "О КОМПАНИИ"},
-					{"href": "/projects","ancor": "ПРОЕКТЫ"},
-					{"href": "/contacts","ancor": "КОНТАКТЫ"}
+					{"href": "/index.html","ancor": "ГЛАВНАЯ"},
+					{"href": "/about.html","ancor": "О КОМПАНИИ"},
+					{"href": "/projects.html","ancor": "ПРОЕКТЫ"},
+					{"href": "/contacts.html","ancor": "КОНТАКТЫ"}
 				]'>
 				<if condition="'[[active]]' === '[[item.ancor]]'">
 					<li class="menu__item">

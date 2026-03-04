@@ -2,173 +2,105 @@
 import { gotoBlock, FLS } from '@js/common/functions.js';
 // Підключення функціоналу модуля форм
 import { formValidate } from '../_functions.js';
-// Підключення функціоналу Яндекс Капчі
-import { getCaptchaToken, resetCaptcha } from '@js/common/captcha.js';
 
 import './form.scss';
 
-function formInit() {
-	// Відправлення форм
-	function formSubmit() {
-		const forms = document.forms;
-		if (forms.length) {
-			for (const form of forms) {
-				// Прибираємо вбудовану валідацію
-				!form.hasAttribute('data-fls-form-novalidate')
-					? form.setAttribute('novalidate', true)
-					: null;
+// ================== UNIVERSAL FORM HANDLER ==================
 
-				// Подія відправки
-				form.addEventListener('submit', function (e) {
-					const form = e.target;
-					formSubmitAction(form, e);
-				});
-				// Подія очистки
-				form.addEventListener('reset', function (e) {
-					const form = e.target;
-					formValidate.formClean(form);
-					resetCaptcha();
-				});
-			}
+// ===============================
+// SMARTCAPTCHA + AJAX FORM MODULE
+// ===============================
+(function () {
+	let captchaInstance = null;
+	let currentForm = null;
+
+	// Инициализация капчи
+	window.smartCaptchaInit = function () {
+		captchaInstance = smartCaptcha.render('smartcaptcha-container', {
+			sitekey: 'ysc1_GAUfrssqaPpUwXVQCANq7u3GKc8bXp8WUlLaAv2d9c984901',
+			invisible: true,
+			callback: onCaptchaSuccess,
+		});
+	};
+
+	// Когда капча вернула токен
+	function onCaptchaSuccess(token) {
+		if (!currentForm) return;
+
+		console.log('[SmartCaptcha]: Токен получен →', token);
+
+		const formData = new FormData(currentForm);
+		formData.append('smart-token', token);
+
+		sendAjaxForm(currentForm, formData);
+
+		smartCaptcha.reset(captchaInstance);
+		currentForm = null;
+	}
+
+	// Перехват отправки форм
+	document.addEventListener('submit', function (e) {
+		const form = e.target.closest("form[data-fls-form='ajax']");
+		if (!form) return;
+
+		e.preventDefault();
+
+		const needCaptcha = form.hasAttribute('data-fls-form-captcha');
+
+		console.log('[Form]: Сабмит формы', form);
+		console.log('[Form]: Ошибок валидации:', formValidate.getErrors(form));
+
+		if (formValidate.getErrors(form) > 0) return;
+
+		if (needCaptcha) {
+			console.log('[SmartCaptcha]: Токена нет → запускаю проверку…');
+			currentForm = form;
+			smartCaptcha.execute(captchaInstance);
+		} else {
+			const formData = new FormData(form);
+			sendAjaxForm(form, formData);
 		}
-		async function formSubmitAction(form, e) {
-			const error = formValidate.getErrors(form);
-			if (error === 0) {
-				if (form.dataset.flsForm === 'ajax') {
-					// Якщо режим ajax
-					e.preventDefault();
-					const formAction = form.getAttribute('action')
-						? form.getAttribute('action').trim()
-						: '#';
-					const formMethod = form.getAttribute('method')
-						? form.getAttribute('method').trim()
-						: 'GET';
-					const formData = new FormData(form);
+	});
 
-					// check captcha
-					if (form.hasAttribute('data-fls-recaptcha')) {
-						console.log('captcha');
-						try {
-							const token = await getCaptchaToken();
-							formData.append('captchaToken', token);
-							console.log('Captcha token added:', token);
-						} catch (error) {
-							console.error('Captcha error:', error);
-							form.classList.remove('--sending');
-							return;
-						}
-					}
+	// AJAX отправка
+	async function sendAjaxForm(form, formData) {
+		console.log('[Форма]: Отправляю AJAX…');
 
-					sendForm(form, formAction, formMethod, formData);
-				} else if (form.dataset.flsForm === 'dev') {
-					// Якщо режим розробки
-					e.preventDefault();
-					formSent(form);
-				}
-			} else {
-				e.preventDefault();
-				if (
-					form.querySelector('.--form-error') &&
-					form.hasAttribute('data-fls-form-gotoerr')
-				) {
-					const formGoToErrorClass = form.dataset.flsFormGotoerr
-						? form.dataset.flsFormGotoerr
-						: '.--form-error';
-					gotoBlock(formGoToErrorClass);
-				}
-			}
-		}
+		const action = form.getAttribute('action');
+		const method = form.getAttribute('method') || 'POST';
 
-		async function sendForm(form, formAction, formMethod, formData) {
-			form.classList.add('--sending');
-			const response = await fetch(formAction, {
-				method: formMethod,
+		try {
+			const response = await fetch(action, {
+				method: method.toUpperCase(),
 				body: formData,
 			});
-			if (response.ok) {
-				let responseResult = {};
-				const contentType = response.headers.get('content-type');
-				if (contentType && contentType.includes('application/json')) {
-					try {
-						responseResult = await response.json();
-					} catch (e) {
-						FLS('_FLS_FORM_AJAX_ERR: Invalid JSON response');
-						responseResult = { raw: await response.text() };
-					}
-				} else {
-					responseResult = { raw: await response.text() };
-				}
 
-				console.log(responseResult);
-				form.classList.remove('--sending');
-				formSent(form, responseResult);
-			} else {
-				FLS('_FLS_FORM_AJAX_ERR');
-				form.classList.remove('--sending');
+			if (!response.ok) {
+				console.error('[Форма]: Ошибка отправки:', response.status);
+				return;
 			}
-		}
-		// Дії після надсилання форми
-		function formSent(form, responseResult = ``) {
-			// Створюємо подію відправлення форми
-			document.dispatchEvent(
-				new CustomEvent('formSent', {
-					detail: {
-						form: form,
-					},
-				}),
-			);
-			// Показуємо попап, якщо підключено модуль попапів
-			// та для форми вказано налаштування
-			setTimeout(() => {
-				if (window.flsPopup) {
-					const popup = form.dataset.flsFormPopup;
-					popup ? window.flsPopup.open(popup) : null;
-				}
-			}, 0);
-			// Очищуємо форму
+
+			console.log('[Форма]: Успешно отправлено');
+
+			// Очищаем
 			formValidate.formClean(form);
-			// Повідомляємо до консолі
-			FLS(`_FLS_FORM_SEND`);
+
+			// Открываем попап
+			if (window.flsPopup) {
+				const popup = form.dataset.flsFormPopup;
+				popup && window.flsPopup.open(popup);
+			}
+
+			// Событие
+			document.dispatchEvent(new CustomEvent('formSent', { detail: { form } }));
+		} catch (err) {
+			console.error('[Форма]: Ошибка сети:', err);
 		}
 	}
-	// Робота із полями форми.
-	function formFieldsInit() {
-		document.body.addEventListener('focusin', function (e) {
-			const targetElement = e.target;
-			if (
-				targetElement.tagName === 'INPUT' ||
-				targetElement.tagName === 'TEXTAREA'
-			) {
-				if (!targetElement.hasAttribute('data-fls-form-nofocus')) {
-					targetElement.classList.add('--form-focus');
-					targetElement.parentElement.classList.add('--form-focus');
-				}
-				targetElement.hasAttribute('data-fls-form-validatenow')
-					? formValidate.removeError(targetElement)
-					: null;
-			}
-		});
-		document.body.addEventListener('focusout', function (e) {
-			const targetElement = e.target;
-			if (
-				targetElement.tagName === 'INPUT' ||
-				targetElement.tagName === 'TEXTAREA'
-			) {
-				if (!targetElement.hasAttribute('data-fls-form-nofocus')) {
-					targetElement.classList.remove('--form-focus');
-					targetElement.parentElement.classList.remove('--form-focus');
-				}
-				// Миттєва валідація
-				targetElement.hasAttribute('data-fls-form-validatenow')
-					? formValidate.validateInput(targetElement)
-					: null;
-			}
-		});
-	}
 
-	formSubmit();
-	formFieldsInit();
-}
-document.querySelector('[data-fls-form]')
-	? window.addEventListener('DOMContentLoaded', formInit)
-	: null;
+	// Ждём загрузки капчи
+	document.addEventListener('DOMContentLoaded', () => {
+		if (window.smartCaptcha) smartCaptchaInit();
+		else document.addEventListener('smartCaptchaReady', smartCaptchaInit);
+	});
+})();
