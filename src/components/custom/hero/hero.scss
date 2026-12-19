@@ -1,0 +1,74 @@
+.hero {
+  background: url(@img/hero-baground.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  // .hero__container
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    gap: 77px;
+    padding-block: 100px;
+    padding-inline: 15px;
+    justify-content: space-between;
+    @media (max-width: toEm($tablet)) {
+      flex-direction: column;
+    }
+  }
+
+  // .hero__main
+
+  &__main {
+    width: 100%;
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+    @include adaptiveValue("gap", 40, 28);
+  }
+  &__main--content {
+    display: flex;
+    flex-direction: column;
+  }
+  // .hero__title
+
+  &__title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    @include adaptiveValue("font-size", 48, 30);
+    line-height: 125%;
+    text-transform: uppercase;
+    color: #f0f8ff;
+  }
+
+  // .hero__text
+
+  &__text {
+    font-family: var(--font-family);
+    font-weight: 400;
+    @include adaptiveValue("font-size", 18, 16);
+    line-height: 122%;
+    color: #f0f8ff;
+  }
+
+  // .hero__block--img
+
+  .hero__block--img {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 10px;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 306/640;
+      object-fit: contain;
+      &:nth-child(2){
+         
+        @include adaptiveValue("padding-top", 25, 15);
+      }
+    }
+  }
+}

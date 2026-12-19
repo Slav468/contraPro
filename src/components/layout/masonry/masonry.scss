@@ -1,0 +1,44 @@
+.masonry {
+	// .masonry__filter
+	&__filter {
+	}
+	// .masonry__items
+	&__items {
+	}
+	// .masonry__item
+	&__item {
+		border: 1px solid #000;
+		padding: 30px;
+	}
+}
+.filter-masonry {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 80px;
+	flex-wrap: wrap;
+	// .filter-masonry__item
+	&__item {
+		border-radius: 16px;
+		padding: 10px 16px;
+		background: #fdfdfd;
+	}
+	&__title {
+		font-family: var(--font-family);
+		font-weight: 500;
+		@include adaptiveValue('font-size', 20, 18);
+		line-height: 120%;
+		text-transform: uppercase;
+		color: rgba(0, 0, 0, 0.2);
+		align-content: center;
+	}
+	// .filter-masonry__link
+	&__link {
+		font-family: var(--font-family);
+		font-weight: 400;
+		@include adaptiveValue('font-size', 18, 16);
+		line-height: 122%;
+		text-transform: uppercase;
+		color: #0c1f4b;
+		padding: 10px;
+	}
+}

@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="@components/layout/popup/popup.scss">
+<div data-fls-popup="popup" aria-hidden="true" class="popup"
+	data-fls-formconstruction>
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg width="23" height="23" viewBox="0 0 23 23" fill="none"
+					xmlns="http://www.w3.org/2000/svg">
+					<path opacity="0.850056"
+						d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797"
+						stroke-linecap="square" />
+					<path opacity="0.850056"
+						d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797"
+						stroke-linecap="square" />
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__text">
+
+				<form class="popup-form" data-fls-form-captcha
+					data-fls-form="ajax" data-fls-form-popup="complite"
+					method="POST" action="/verstka/sendform.php"
+					id='popup-form'>
+					<div class="form-group">
+						<label for="popup-form-name">Введите имя</label>
+						<input data-fls-input required type="text" class='input'
+							id="popup-form-name" name="form[name]"
+							placeholder="Ваше имя">
+					</div>
+
+					<div class="form-group">
+						<label for="popup-form-phone">Введите номер
+							телефона</label>
+						<div class="phone-input">
+							<input class='input' data-fls-input required type="tel"
+								id="popup-form-phone" name="form[phone]"
+								data-fls-input-mask='+7(999) 99-99-99'
+								placeholder="+7(___) __-__-__">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="popup-form-text">Опишите вопрос</label>
+						<div data-fls-input class="phone-input">
+							<textarea data-fls-input-autoheight required
+								class='input' id="popup-form-text"
+								name="form[message]"
+								placeholder="Ваш вопрос"></textarea>
+						</div>
+					</div>
+
+					<div class="form-group checkbox-group">
+						<input required type="checkbox" id="popup-form-agree"
+							name="form[agree]">
+						<label for="popup-form-agree">
+							Я согласен с обработкой моих персональных данных,
+							согласно правилам политики
+							конфиденциальности
+							данной платформы
+						</label>
+					</div>
+
+					<button type="submit" class="button-main">
+						ОТПРАВИТЬ
+					</button>
+				</form>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="complite" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button"
+				class="popup__close"><svg width="23" height="23"
+					viewBox="0 0 23 23" fill="none"
+					xmlns="http://www.w3.org/2000/svg">
+					<path opacity="0.850056"
+						d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797"
+						stroke-linecap="square" />
+					<path opacity="0.850056"
+						d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797"
+						stroke-linecap="square" />
+				</svg></button>
+			<div data-fls-popup-content class="popup__text">
+				<div class="popup__title">Ваша заявка<br> принята!</div>
+				<div class="popup__description">Спасибо, что обратились к нам.
+					Наш специалист <br> свяжется с вами в течение часа.</div>
+				<a class="button-main" href="#">ГЛАВНАЯ</a>
+			</div>
+		</div>
+	</div>
+</div>

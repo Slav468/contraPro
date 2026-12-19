@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="preload" href="./assets/fonts/Montserrat-Thin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Montserrat-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="shortcut icon" href="./assets/img/favicon.ico">
+		<!-- Скрипт Яндекс Смарт-капчи -->
+		<script src="https://smartcaptcha.yandexcloud.net/captcha.js?v=1797675223422" defer></script>
+		<title>Home Page</title>
+		<script type="module" crossorigin="" src="./js/popup.min.js?v=1797675223422"></script>
+		<script type="module" crossorigin="" src="./js/slider.min.js?v=1797675223422"></script>
+		<link rel="stylesheet" crossorigin="" href="./css/popup.min.css?v=1797675223422">
+		<link rel="stylesheet" crossorigin="" href="./css/slider.min.css?v=1797675223422">
+		<link rel="stylesheet" crossorigin="" href="./css/index.min.css?v=1797675223422">
+	</head>
+	<body>
+		<div class="wrapper">
+			<header data-fls-header="" class="header">
+				<div class="header__container">
+					<a href="/index.html" class="header__logo">
+						<picture>
+							<img alt="" src="./assets/img/logo.webp">
+						</picture>
+					</a>
+					<div class="header__menu menu">
+						<button type="button" data-fls-menu="" class="menu__icon icon-menu">
+							<span></span>
+						</button>
+						<nav class="menu__body">
+							<ul class="menu__list">
+								<li class="menu__item">
+									<a href="/index.html" class="menu__link">ГЛАВНАЯ</a>
+								</li>
+								<li class="menu__item">
+									<a href="/about.html" class="menu__link">О КОМПАНИИ</a>
+								</li>
+								<li class="menu__item">
+									<a href="/projects.html" class="menu__link">ПРОЕКТЫ</a>
+								</li>
+								<li class="menu__item">
+									<a href="/contacts.html" class="menu__link">КОНТАКТЫ</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+					<button class="button-main" data-fls-popup-link="popup" data-fls-dynamic=".menu__list, 992">ЗАКАЗАТЬ
+			КОНСУЛЬТАЦИЮ</button>
+				</div>
+			</header>
+			<main class="page">
+				<div data-fls-index="" class="index">
+					<section data-fls-hero="" class="hero">
+						<div class="hero__container">
+							<div class="hero__main">
+								<div class="hero__main--content">
+									<h1 class="hero__title">
+										Модульные здания
+										<br>
+										Containex
+									</h1>
+									<p class="hero__text">Эффективное строительство с максимальной гибкостью</p>
+								</div>
+								<button class="button-second">УЗНАТЬ ЦЕНУ</button>
+							</div>
+							<div class="hero__block--img">
+								<img src="./assets/img/hero/Rectangle%2046.png" alt="Image">
+								<img src="./assets/img/hero/Rectangle%2047.png" alt="Image">
+								<img src="./assets/img/hero/Rectangle%2048.png" alt="Image">
+							</div>
+						</div>
+					</section>
+					<section data-fls-virtual="" class="virtual">
+						<div class="virtual__content">
+							<div class="virtual--img">
+								<img src="./assets/img/svg/360.svg" alt="Image">
+							</div>
+							<div class="virtual__content--main">
+								<div class="virtual__content--title">Виртуальный тур</div>
+								<div class="virtual__content--text">
+									Мы подготовили 3D-тур, в
+				котором вы можете «прогуляться» по модульным
+				помещениям. Увидьте интерьер, планировку и качество
+				исполнения, словно вы уже на объекте.
+								</div>
+								<button class="button-second">НАЧАТЬ ВИРТУАЛЬНый тур</button>
+							</div>
+						</div>
+					</section>
+					<section data-fls-ourprojects="" class="ourprojects">
+						<div class="ourprojects__container">
+							<div class="title__block--content">
+								<div class="title__block">
+									<div class="title_main">НАШИ ПРОЕКТЫ</div>
+									<div class="title_second">
+										Готовые проекты, подтверждающие наш
+					опыт
+										<br>
+										и качество
+									</div>
+								</div>
+								<a href="/projects" class="button-main">СМОТРЕТЬ ВСЁ</a>
+							</div>
+							<div data-fls-slider="" class="ourprojects__content" data-slider="products-gallery">
+								<div class="ourprojects__ul swiper-wrapper">
+									<div class="ourprojects__block swiper-slide">
+										<picture>
+											<img class="ourprojects__block--img" alt="Image" src="./assets/img/slide/image1.webp">
+										</picture>
+										<div class="ourprojects__block--info">
+											<div class="ourprojects__block--info__location">
+												<img src="./assets/img/svg/location_on2.svg" alt="Image">
+												<div class="ourprojects__block--info__location-text">Москва</div>
+											</div>
+											<div class="ourprojects__block--info__main">
+												<div class="ourprojects__block--info__main--title">Горородок для работников компании
+								«Транснефть» со столовой</div>
+												<div class="ourprojects__block--info__main--text">
+													Городок для работников компании
+								«Транснефть» — современный жилой комплекс с удобной
+								инфраструктурой и просторной
+								столовой для комфортной жизни и отдыха сотрудников.
+												</div>
+											</div>
+											<div class="ourprojects__block--info__parameters">
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Площадь:</strong>
+													1500 м²
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Контейнеров:</strong>
+													100 шт.
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Вместимость:</strong>
+													50-100
+								чел.
+												</p>
+											</div>
+											<a href="" class="button-second">ПОДРОБНЕЕ</a>
+										</div>
+									</div>
+									<div class="ourprojects__block swiper-slide">
+										<picture>
+											<img class="ourprojects__block--img" alt="Image" src="./assets/img/slide/image1.webp">
+										</picture>
+										<div class="ourprojects__block--info">
+											<div class="ourprojects__block--info__location">
+												<img src="./assets/img/svg/location_on2.svg" alt="Image">
+												<div class="ourprojects__block--info__location-text">Москва</div>
+											</div>
+											<div class="ourprojects__block--info__main">
+												<div class="ourprojects__block--info__main--title">Горородок для работников компании
+								«Транснефть» со столовой</div>
+												<div class="ourprojects__block--info__main--text">
+													Городок для работников компании
+								«Транснефть» — современный жилой комплекс с удобной
+								инфраструктурой и просторной
+								столовой для комфортной жизни и отдыха сотрудников.
+												</div>
+											</div>
+											<div class="ourprojects__block--info__parameters">
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Площадь:</strong>
+													1500 м²
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Контейнеров:</strong>
+													100 шт.
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Вместимость:</strong>
+													50-100
+								чел.
+												</p>
+											</div>
+											<a href="" class="button-second">ПОДРОБНЕЕ</a>
+										</div>
+									</div>
+									<div class="ourprojects__block swiper-slide">
+										<picture>
+											<img class="ourprojects__block--img" alt="Image" src="./assets/img/slide/image1.webp">
+										</picture>
+										<div class="ourprojects__block--info">
+											<div class="ourprojects__block--info__location">
+												<img src="./assets/img/svg/location_on2.svg" alt="Image">
+												<div class="ourprojects__block--info__location-text">Москва</div>
+											</div>
+											<div class="ourprojects__block--info__main">
+												<div class="ourprojects__block--info__main--title">Горородок для работников компании
+								«Транснефть» со столовой</div>
+												<div class="ourprojects__block--info__main--text">
+													Городок для работников компании
+								«Транснефть» — современный жилой комплекс с удобной
+								инфраструктурой и просторной
+								столовой для комфортной жизни и отдыха сотрудников.
+												</div>
+											</div>
+											<div class="ourprojects__block--info__parameters">
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Площадь:</strong>
+													1500 м²
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Контейнеров:</strong>
+													100 шт.
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Вместимость:</strong>
+													50-100
+								чел.
+												</p>
+											</div>
+											<a href="" class="button-second">ПОДРОБНЕЕ</a>
+										</div>
+									</div>
+									<div class="ourprojects__block swiper-slide">
+										<picture>
+											<img class="ourprojects__block--img" alt="Image" src="./assets/img/slide/image1.webp">
+										</picture>
+										<div class="ourprojects__block--info">
+											<div class="ourprojects__block--info__location">
+												<img src="./assets/img/svg/location_on2.svg" alt="Image">
+												<div class="ourprojects__block--info__location-text">Москва</div>
+											</div>
+											<div class="ourprojects__block--info__main">
+												<div class="ourprojects__block--info__main--title">Горородок для работников компании
+								«Транснефть» со столовой</div>
+												<div class="ourprojects__block--info__main--text">
+													Городок для работников компании
+								«Транснефть» — современный жилой комплекс с удобной
+								инфраструктурой и просторной
+								столовой для комфортной жизни и отдыха сотрудников.
+												</div>
+											</div>
+											<div class="ourprojects__block--info__parameters">
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Площадь:</strong>
+													1500 м²
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Контейнеров:</strong>
+													100 шт.
+												</p>
+												<p class="ourprojects__block--info__parameters--stat">
+													<strong>Вместимость:</strong>
+													50-100
+								чел.
+												</p>
+											</div>
+											<a href="" class="button-second">ПОДРОБНЕЕ</a>
+										</div>
+									</div>
+								</div>
+								<!-- Кнопки навигации -->
+								<div class="ourprojects__control">
+									<button type="button" class="swiper-button-prev default-button-prev">
+										<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+										</svg>
+									</button>
+									<button type="button" class="swiper-button-next default-button-next">
+										<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+										</svg>
+									</button>
+								</div>
+							</div>
+						</div>
+					</section>
+					<section data-fls-stageswork="" class="stageswork">
+						<div class="stageswork__container">
+							<div class="title__block">
+								<div class="title_main">ЭТАПЫ РАБОТЫ</div>
+								<div class="title_second">Процесс работы — просто и прозрачно</div>
+							</div>
+							<div data-fls-slider="" class="stageswork__content" data-slider="stagework-slider">
+								<ul class="stageswork__ul swiper-wrapper">
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+									<li class="stageswork__block swiper-slide">
+										<div class="stageswork_block--main__text">Получение заявки</div>
+										<div class="stageswork_block--second__text">
+											Вы оставляете
+						запрос, и наш специалист связывается с
+						вами для уточнения сроков, бюджета и технических
+						требований.
+										</div>
+									</li>
+								</ul>
+								<!-- Пагинация (точки) -->
+								<div class="swiper-pagination default-pagination modern"></div>
+								<!-- Кнопки навигации -->
+								<button type="button" class="swiper-button-prev default-button-prev">
+									<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+									</svg>
+								</button>
+								<button type="button" class="swiper-button-next default-button-next">
+									<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</section>
+					<section data-fls-formconstruction="" class="formconstruction">
+						<div class="formconstruction__container">
+							<div class="formconstruction__block--title">
+								<p class="formconstruction__title">ОТПРАВИТЬ
+				ЗАЯВКУ НА СТРОИТЕЛЬСТВО</p>
+							</div>
+							<form data-fls-form-captcha="" class="contact-form" data-fls-form="ajax" data-fls-form-popup="complite" method="POST" action="/verstka/sendform.php">
+								<div class="form-group">
+									<label for="name">Введите имя</label>
+									<input data-fls-input="" class="input" required name="form[name]" type="text" id="name" placeholder="Ваше имя">
+								</div>
+								<div class="form-group">
+									<label for="phone">Введите номер телефона</label>
+									<div class="phone-input">
+										<input required type="text" class="input" id="phone" name="form[phone]" data-fls-input-mask="+7(999) 99-99-99" placeholder="+7(___) __-__-__">
+									</div>
+								</div>
+								<div class="form-group checkbox-group">
+									<input required type="checkbox" id="agree" name="form[agree]">
+									<label for="agree">
+										Я согласен с обработкой моих персональных данных, согласно
+					правилам политики конфиденциальности
+					данной платформы
+									</label>
+								</div>
+								<button type="submit" class="button-second">ОТПРАВИТЬ</button>
+							</form>
+						</div>
+					</section>
+				</div>
+			</main>
+			<footer data-fls-footer="" class="footer">
+				<div class="footer__container">
+					<div class="footer__up">
+						<div class="img__block">
+							<picture>
+								<img alt="Image" src="./assets/img/logo.webp">
+							</picture>
+						</div>
+						<div class="footer__up--nav__block">
+							<ul class="footer__up--nav">
+								<li class="footer__up--nav__elem">
+									<a href="/index.html" class="footer__up--nav__elem--link">Главная</a>
+								</li>
+								<li class="footer__up--nav__elem">
+									<a href="/about.html" class="footer__up--nav__elem--link">О компании</a>
+								</li>
+								<li class="footer__up--nav__elem">
+									<a href="/projects.html" class="footer__up--nav__elem--link">Проекты</a>
+								</li>
+								<li class="footer__up--nav__elem">
+									<a href="/contacts.html" class="footer__up--nav__elem--link">Контакты</a>
+								</li>
+							</ul>
+							<ul class="footer__up--contact">
+								<li class="footer__up--contact--block">
+									<img src="./assets/img/svg/location_on.svg" class="footer__up--contact--svg" alt="Image">
+									<div class="footer__up--contact--info">г. Москва, Ракетный
+							бульвар, 24</div>
+								</li>
+								<li class="footer__up--contact--block">
+									<img src="./assets/img/svg/mail.svg" class="footer__up--contact--svg" alt="Image">
+									<a href="mailto:info@conteiner.ru" class="footer__up--contact--info">info@conteiner.ru</a>
+								</li>
+								<li class="footer__up--contact--block">
+									<img src="./assets/img/svg/call.svg" class="footer__up--contact--svg" alt="Image">
+									<a href="tel:+74995555555" class="footer__up--contact--info">+7 499 555 55 55</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="footer__down">
+					<div class="footer__down__container">
+						<a href="/" class="terms-use">Условия использования</a>
+						<a href="/" class="privacy-policy">Политика
+				конфиденциальности</a>
+					</div>
+				</div>
+			</footer>
+		</div>
+		<div data-fls-popup="popup" aria-hidden="true" class="popup" data-fls-formconstruction="">
+			<div data-fls-popup-wrapper="" class="popup__wrapper">
+				<div data-fls-popup-body="" class="popup__body">
+					<button data-fls-popup-close="" type="button" class="popup__close">
+						<svg width="23" height="23" viewbox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797" stroke-linecap="square"></path>
+							<path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797" stroke-linecap="square"></path>
+						</svg>
+					</button>
+					<div data-fls-popup-content="" class="popup__text">
+						<form class="popup-form" data-fls-form-captcha="" data-fls-form="ajax" data-fls-form-popup="complite" method="POST" action="/verstka/sendform.php" id="popup-form">
+							<div class="form-group">
+								<label for="popup-form-name">Введите имя</label>
+								<input data-fls-input="" required type="text" class="input" id="popup-form-name" name="form[name]" placeholder="Ваше имя">
+							</div>
+							<div class="form-group">
+								<label for="popup-form-phone">Введите номер
+							телефона</label>
+								<div class="phone-input">
+									<input class="input" data-fls-input="" required type="tel" id="popup-form-phone" name="form[phone]" data-fls-input-mask="+7(999) 99-99-99" placeholder="+7(___) __-__-__">
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="popup-form-text">Опишите вопрос</label>
+								<div data-fls-input="" class="phone-input">
+									<textarea data-fls-input-autoheight="" required class="input" id="popup-form-text" name="form[message]" placeholder="Ваш вопрос"></textarea>
+								</div>
+							</div>
+							<div class="form-group checkbox-group">
+								<input required type="checkbox" id="popup-form-agree" name="form[agree]">
+								<label for="popup-form-agree">
+									Я согласен с обработкой моих персональных данных,
+							согласно правилам политики
+							конфиденциальности
+							данной платформы
+								</label>
+							</div>
+							<button type="submit" class="button-main">ОТПРАВИТЬ</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div data-fls-popup="complite" aria-hidden="true" class="popup">
+			<div data-fls-popup-wrapper="" class="popup__wrapper">
+				<div data-fls-popup-body="" class="popup__body">
+					<button data-fls-popup-close="" type="button" class="popup__close">
+						<svg width="23" height="23" viewbox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797" stroke-linecap="square"></path>
+							<path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797" stroke-linecap="square"></path>
+						</svg>
+					</button>
+					<div data-fls-popup-content="" class="popup__text">
+						<div class="popup__title">
+							Ваша заявка
+							<br>
+							принята!
+						</div>
+						<div class="popup__description">
+							Спасибо, что обратились к нам.
+					Наш специалист
+							<br>
+							свяжется с вами в течение часа.
+						</div>
+						<a class="button-main" href="#">ГЛАВНАЯ</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="smartcaptcha-container" class="smart-captcha" data-sitekey="ysc1_GAUfrssqaPpUwXVQCANq7u3GKc8bXp8WUlLaAv2d9c984901" data-invisible="true"></div>
+		<script type="module" src="js/app.js">
+
+		</script>
+	</body>
+</html>

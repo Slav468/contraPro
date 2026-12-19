@@ -1,0 +1,20 @@
+.header {
+	background: #fdfdfd;
+	// .header__container
+	&__container {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	&__logo {
+		z-index: 2;
+		@include adaptiveValue("width", 285, 128);
+	}
+
+	@media (max-width:toEm($tablet)){
+		padding: 9px;
+	}
+}

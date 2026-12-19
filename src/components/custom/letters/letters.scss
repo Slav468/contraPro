@@ -1,0 +1,122 @@
+.letters {
+    @include adaptiveValue("margin-top", 160, 120);
+    // .letters_block--main
+
+    &_block--main {
+        max-width: 290px;
+    }
+
+    // .letters_block--main--second
+
+    &_block--main--second {
+    }
+
+    // .letters_block--main--second-text
+
+    &_block--main--second-text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 122%;
+        color: #0c1f4b;
+        max-width: 965px;
+    }
+
+    // .letters__container
+
+    &__container {
+    }
+
+    // .letters__content
+
+    &__content {
+        position: relative;
+    }
+
+    // .letters__ul
+
+    &__ul {
+
+    }
+
+    // .letters__block
+
+    &__block {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        @include adaptiveValue("gap", 100, 20);
+        border-radius: 16px;
+        padding: 60px 115px;
+        box-shadow: 0 4px 20px 0 rgba(12, 31, 75, 0.1);
+        background: #fdfdfd;
+        margin-bottom: 40px;
+        @media (max-width: toEm($tablet)) {
+            padding: 40px 20px;
+            flex-direction: column;
+            max-height: 100%;
+            margin-bottom: 30px;
+        }
+    }
+}
+.title {
+    // .title_main
+
+    &_main {
+    }
+
+    // .title_second
+
+    &_second {
+    }
+
+    // .title__block
+
+    &__block {
+    }
+}
+.swiper-wrapper {
+}
+.swiper-slide {
+}
+.letters_block--main {
+    // .letters_block--main__text
+
+    &__text {
+        font-family: var(--font-family);
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 117%;
+        text-transform: uppercase;
+        text-align: center;
+        color: #0c1f4b;
+    }
+}
+.letters_block--second {
+    // .letters_block--second__text
+
+    &__text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 129%;
+        text-align: center;
+        color: rgba(0, 0, 0, 0.2);
+    }
+}
+.swiper-pagination {
+}
+.default-pagination {
+}
+.modern {
+}
+.swiper-button-prev {
+}
+.default-button-prev {
+}
+.swiper-button-next {
+}
+.default-button-next {
+}

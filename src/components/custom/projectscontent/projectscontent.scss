@@ -1,0 +1,135 @@
+.projectscontent {
+	@include adaptiveValue('margin-top', 160, 120);
+
+	&__container {
+	}
+
+	.title__block {
+		text-align: center;
+		margin-bottom: 60px;
+
+		.title_second {
+			@include adaptiveValue('font-size', 18, 16);
+			color: #666;
+			font-weight: 400;
+		}
+	}
+
+	&__body {
+		display: flex;
+		gap: 60px;
+		width: 100%;
+		flex-wrap: wrap;
+		@include adaptiveValue('margin-bottom', 120, 40);
+		@media (max-width: 992px) {
+			flex-direction: column;
+			gap: 40px;
+		}
+	}
+
+	&__body.reverse {
+		flex-direction: row-reverse;
+	}
+
+	&__gallery {
+		flex: 1;
+		min-width: 300px;
+	}
+
+	&__main-image {
+		@media (max-width: toEm($tablet)) {
+			display: none;
+		}
+
+		img {
+			transition: opacity 0.2s ease;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	&__thumbnails {
+		display: flex;
+		gap: 15px;
+		justify-content: space-between;
+		overflow: hidden;
+	}
+
+	&__thumb {
+		border-radius: 6px;
+		overflow: hidden;
+		cursor: pointer;
+		border: 2px solid transparent;
+		transition: all 0.3s ease;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&:hover {
+			opacity: 0.8;
+		}
+	}
+
+	&__info {
+		flex: 1;
+		min-width: 300px;
+		max-width: 100%;
+		&-content {
+			margin-bottom: 40px;
+			@media (max-width: toEm($tablet)) {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	&__project-title {
+		font-family: var(--font-family);
+		font-weight: 700;
+		@include adaptiveValue('font-size', 24, 20);
+		line-height: 117%;
+		text-transform: uppercase;
+		color: #0c1f4b;
+	}
+
+	&__project-description {
+		font-family: var(--font-family);
+		font-weight: 400;
+		@include adaptiveValue('font-size', 14, 12);
+		line-height: 129%;
+		color: rgba(0, 0, 0, 0.2);
+		margin-bottom: 40px;
+	}
+
+	&__details {
+		display: flex;
+	}
+
+	&__details-row {
+		flex: 1;
+
+		@media (max-width: 480px) {
+		}
+	}
+
+	&__detail-item {
+		margin-bottom: 20px;
+	}
+
+	&__detail-label {
+		@include adaptiveValue('font-size', 14, 12);
+		color: #888;
+		margin-bottom: 5px;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		font-weight: 600;
+	}
+
+	&__detail-value {
+		@include adaptiveValue('font-size', 16, 14);
+		color: #000;
+		font-weight: 500;
+	}
+}

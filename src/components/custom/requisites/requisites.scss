@@ -1,0 +1,47 @@
+.requisites {
+    @include adaptiveValue("padding-top", 160, 120);
+    // .requisites__container
+
+    &__container {
+    }
+}
+.title {
+    // .title_main
+
+    &_main {
+    }
+
+    // .title__block
+
+    &__block {
+    }
+}
+.requisites-block {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+.requisites-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-bottom: 0.5px solid #848da3;
+    gap: 20px;
+    padding: 0px 0px 10px;
+}
+.requisites-label {
+    width: fit-content;
+    font-family: var(--font-family);
+    font-weight: 400;
+    @include adaptiveValue("font-size", 18, 16);
+    line-height: 122%;
+    color: #0c1f4b;
+}
+.requisites-value {
+    width: fit-content;
+    font-family: var(--font-family);
+    font-weight: 400;
+    @include adaptiveValue("font-size", 18, 16);
+    line-height: 122%;
+    color: #0c1f4b;
+}

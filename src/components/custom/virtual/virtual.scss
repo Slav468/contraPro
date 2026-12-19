@@ -1,0 +1,72 @@
+.virtual {
+    background-image: url("@img/virtual-baground.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 900px;
+    // .virtual__content
+
+    &__content {
+        margin-left: auto;
+        width: 40%;
+        height: 100%;
+        padding: 282px 0px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        background: rgba(240, 248, 255, 0.07);
+        border: 1px solid rgba(253, 253, 253, 0.2);
+        backdrop-filter: blur(10px);
+        @media (max-width: toEm($tablet)) {
+            margin-left: 0;
+            padding: 56px 15px;
+            width: 100%;
+            height: 45%;
+        }
+    }
+    &--img,
+    &__content--main {
+        width: 70%;
+        margin: 0 auto;
+        @media (max-width: toEm($tablet)) {
+            width: 100%;
+        }
+    }
+    // .virtual__content--main
+
+    &__content--main {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        .button-second {
+            width: 100%;
+            @media (max-width: toEm($tablet)) {
+                width: fit-content;
+                margin-left:  auto;
+            }
+        }
+    }
+
+    // .virtual__content--title
+
+    &__content--title {
+        font-family: var(--font-family);
+        font-weight: 700;
+        @include adaptiveValue("font-size", 40, 24);
+        line-height: 120%;
+        text-transform: uppercase;
+        text-align: right;
+        color: #f0f8ff;
+    }
+
+    // .virtual__content--text
+
+    &__content--text {
+        font-family: var(--font-family);
+        font-weight: 400;
+        @include adaptiveValue("font-size", 18, 16);
+        line-height: 122%;
+        text-align: right;
+        color: #f0f8ff;
+    }
+}

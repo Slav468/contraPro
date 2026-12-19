@@ -1,0 +1,317 @@
+.swiper {
+	overflow: hidden;
+}
+.swiper-initialized {
+	touch-action: pan-y;
+}
+.swiper-wrapper {
+	width: 100%;
+	height: 100%;
+	box-sizing: content-box;
+	display: flex;
+	position: relative;
+}
+.swiper-vertical {
+	.swiper-wrapper {
+		flex-direction: column;
+	}
+}
+.swiper-autoheight {
+	.swiper-wrapper {
+		align-items: flex-start;
+	}
+}
+.swiper-initialized {
+	.swiper-slide {
+		flex-shrink: 0;
+		// transition-property: transform;
+	}
+}
+.swiper-android {
+	.swiper-slide,
+	.swiper-wrapper {
+		transform: translate3d(0px, 0, 0);
+	}
+}
+.swiper-button-lock {
+	display: none !important;
+}
+
+/* default-pagination - Универсальный прогресс-бар */
+.default-pagination {
+	box-shadow: 0 4px 20px 0 rgba(12, 31, 75, 0.1);
+	position: relative;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: #fdfdfd;
+	z-index: 10;
+	overflow: hidden;
+	border-radius: 50px;
+	padding: 0;
+}
+
+/* Важно: оставить transform для Swiper */
+.default-pagination .swiper-pagination-progressbar-fill {
+	background: #00529e;
+	height: 100%;
+	width: 100%; /* Добавляем ширину 100% */
+	border-radius: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: left top; /* Ключевая настройка для направления слева направо */
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Анимируем transform */
+}
+
+/* Убираем свойство width из анимации, так как Swiper использует transform */
+.default-pagination .swiper-pagination-progressbar-fill {
+	width: 100% !important; /* Фиксируем ширину 100% */
+}
+
+/* Позиционирование для конкретных случаев */
+.stageswork__content .default-pagination {
+	margin-top: 30px;
+}
+
+.stageswork__content .default-pagination .swiper-pagination-progressbar-fill {
+	border-radius: 2px;
+	transform-origin: left center; /* Центрируем по вертикали */
+}
+
+/* Адаптивность */
+@media (max-width: 767px) {
+	.stageswork__content .default-pagination {
+		bottom: 15px;
+		width: calc(100% - 40px);
+		left: 20px;
+		height: 3px;
+	}
+}
+
+/* Для desktop скрываем прогресс-бар */
+@media (min-width: 992px) {
+	.stageswork__content[data-slider="stagework-slider"] .default-pagination {
+		display: none;
+	}
+}
+
+
+/* Базовые стили для кнопок навигации */
+.default-button-prev,
+.default-button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Цвет иконок */
+.default-button-prev svg,
+.default-button-next svg {
+    width: 24px;
+    height: 24px;
+    color: #00529e; /* Основной синий цвет */
+    transition: color 0.3s ease;
+}
+
+/* Состояния при наведении */
+.default-button-prev:hover,
+.default-button-next:hover {
+    background-color: #00529e;
+    border-color: #00529e;
+    box-shadow: 0 4px 12px rgba(0, 82, 158, 0.2);
+}
+
+.default-button-prev:hover svg,
+.default-button-next:hover svg {
+    color: #ffffff;
+}
+
+/* Состояние при клике */
+.default-button-prev:active,
+.default-button-next:active {
+    transform: translateY(-50%) scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 82, 158, 0.3);
+}
+
+/* Отключенное состояние */
+.default-button-prev.swiper-button-disabled,
+.default-button-next.swiper-button-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: #f5f5f5;
+}
+
+.default-button-prev.swiper-button-disabled svg,
+.default-button-next.swiper-button-disabled svg {
+    color: #999;
+}
+
+/* Позиционирование кнопок */
+.default-button-prev {
+    left: -22px; /* Половина ширины кнопки */
+}
+
+.default-button-next {
+    right: -22px; /* Половина ширины кнопки */
+}
+
+/* Для контейнера stageswork__content с учетом отступов */
+.stageswork__content .default-button-prev {
+    left: 0;
+}
+
+.stageswork__content .default-button-next {
+    right: 0;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 767px) {
+    .default-button-prev,
+    .default-button-next {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .default-button-prev svg,
+    .default-button-next svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* Меньшие отступы на мобильных */
+    .stageswork__content .default-button-prev {
+        left: -10px;
+    }
+    
+    .stageswork__content .default-button-next {
+        right: -10px;
+    }
+    
+    /* Иногда на мобильных скрываем кнопки */
+    @media (max-width: 480px) {
+        .default-button-prev,
+        .default-button-next {
+            width: 32px;
+            height: 32px;
+            display: none; /* или оставляем видимыми */
+        }
+        
+        .stageswork__content .default-button-prev,
+        .stageswork__content .default-button-next {
+            display: flex; /* Показываем если нужно */
+        }
+    }
+}
+
+/* Для desktop устройств - показываем кнопки */
+@media (min-width: 992px) {
+    .stageswork__content .default-button-prev,
+    .stageswork__content .default-button-next {
+        display: flex;
+    }
+    
+    /* Позиционирование внутри контейнера */
+    .stageswork__content .default-button-prev {
+        left: -50px;
+    }
+    
+    .stageswork__content .default-button-next {
+        right: -50px;
+    }
+}
+
+/* Если нужно расположить кнопки по бокам контента */
+.stageswork__content {
+    position: relative;
+    padding: 0 20px; /* Отступы для кнопок */
+}
+
+/* Альтернативный вариант - кнопки внутри границ слайдера */
+.stageswork__content .default-button-prev.inside {
+    left: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.stageswork__content .default-button-next.inside {
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Темная тема для кнопок */
+.dark-theme .default-button-prev,
+.dark-theme .default-button-next {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark-theme .default-button-prev svg,
+.dark-theme .default-button-next svg {
+    color: #ffffff;
+}
+
+.dark-theme .default-button-prev:hover,
+.dark-theme .default-button-next:hover {
+    background-color: #00529e;
+    border-color: #00529e;
+}
+
+/* Анимация появления кнопок при инициализации слайдера */
+.default-button-prev,
+.default-button-next {
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.swiper-initialized .default-button-prev,
+.swiper-initialized .default-button-next {
+    opacity: 1;
+}
+
+/* Модификатор для минималистичных кнопок */
+.default-button-prev.minimal,
+.default-button-next.minimal {
+    background: none;
+    border: none;
+    box-shadow: none;
+    width: 40px;
+    height: 40px;
+}
+
+.default-button-prev.minimal svg,
+.default-button-next.minimal svg {
+    color: #00529e;
+    width: 20px;
+    height: 20px;
+}
+
+.default-button-prev.minimal:hover,
+.default-button-next.minimal:hover {
+    background-color: rgba(0, 82, 158, 0.1);
+}
+
+/* Стили для конкретного слайдера stageswork */
+.stageswork__content .default-button-prev,
+.stageswork__content .default-button-next {
+    top: calc(50% - 30px); /* Регулируем вертикальное положение */
+}
+
+/* Скрытие кнопок на крайних слайдах (если не loop) */
+.stageswork__content:not([data-loop="true"]) .swiper-button-disabled {
+    opacity: 0.3;
+    cursor: default;
+}
